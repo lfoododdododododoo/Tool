@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacked By Tor Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #000000 0%, #0a0505 100%);
+            font-family: 'Courier New', 'Monaco', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efek glitch background */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0,255,0,0.03) 0px,
+                rgba(0,255,0,0.03) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Container utama */
+        .deface-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 900px;
+            background: rgba(0,0,0,0.85);
+            border: 3px solid #00ff00;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0,255,0,0.3), inset 0 0 30px rgba(0,255,0,0.1);
+            animation: borderPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #00ff00; box-shadow: 0 0 30px rgba(0,255,0,0.3); }
+            50% { border-color: #ff0000; box-shadow: 0 0 60px rgba(255,0,0,0.5); }
+            100% { border-color: #00ff00; box-shadow: 0 0 30px rgba(0,255,0,0.3); }
+        }
+
+        /* Gambar hacker */
+        .hacker-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00ff00;
+            box-shadow: 0 0 30px rgba(0,255,0,0.5);
+            margin-bottom: 25px;
+            filter: grayscale(0.3);
+        }
+
+        /* Tulisan Hacked By */
+        .hacked-title {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                3px 3px 0 #4a0000;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: glitch 1.5s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0 red, -2px 0 blue; }
+            25% { text-shadow: -3px 0 red, 3px 0 blue; }
+            50% { text-shadow: 3px 0 red, -3px 0 blue; }
+            75% { text-shadow: -2px 0 red, 2px 0 blue; }
+        }
+
+        /* Nama grup */
+        .group-name {
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        /* Tulisan kasar */
+        .insult-text {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ff0000;
+            border-right: 5px solid #ff0000;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            font-weight: bold;
+            color: #ff8888;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+
+        .insult-line {
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Efek matrix */
+        .matrix-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        /* Timer / fake deface */
+        .timestamp {
+            color: #666;
+            font-size: 12px;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        /* Fake progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #ff0000;
+            animation: loading 3s ease-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; background: #ff0000; }
+            50% { width: 70%; background: #ff5500; }
+            100% { width: 100%; background: #00ff00; }
+        }
+
+        /* Glitch text random */
+        .glitch-text {
+            animation: textFlicker 0.3s infinite;
+        }
+
+        @keyframes textFlicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; text-shadow: -2px 0 red; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background matrix effect -->
+<div class="matrix-bg">
+    <canvas id="matrixCanvas"></canvas>
+</div>
+
+<div class="deface-container">
+    <!-- Gambar hacker dari internet -->
+  
+<img class="hacker-image" 
+     src="https://i.pinimg.com/564x/3b/6e/17/3b6e17d1c2afd9e9ea2dc7d81635accc.jpg" 
+     alt="Hacker"
+     onerror="this.src='https://wallpapercave.com/wp/wp9477697.jpg'">
+    <div class="hacked-title">
+        HACKED
+    </div>
+    
+    <div class="group-name">
+        BY TOR MONITOR
+    </div>
+    
+    <div class="insult-text">
+        <div class="insult-line">🔥 FUCK YOU BASTARD MORONS! 🔥</div>
+        <div class="insult-line">💀 FUCK FUCK BASTARD MORONS! 💀</div>
+        <div class="insult-line">👺 KALIAN GA ADA APA-APANYA! 👺</div>
+        <div class="insult-line">⚡ TOR MONITOR ALWAYS WIN! ⚡</div>
+    </div>
+    
+    <!-- Fake status -->
+    <div style="color: #0f0; font-size: 14px; margin: 15px 0;">
+        # ROOT ACCESS GRANTED #<br>
+        # DATABASE DELETED #<br>
+        # BACKDOOR INSTALLED #
+    </div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+    
+    <div class="timestamp">
+        DEFACED | TOR MONITOR | 2026
+    </div>
+</div>
+
+<script>
+    // Matrix efek background
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const matrix = "01䷀䷁䷂䷃䷄䷅䷆䷇䷈䷉䷊䷋䷌䷍䷎䷏䷐䷑䷒䷓䷔䷕䷖䷗䷘䷙䷚䷛䷜䷝䷞䷟䷠䷡䷢䷣䷤䷥䷦䷧䷨䷩䷪䷫䷬䷭䷮䷯䷰䷱䷲䷳䷴䷵䷶䷷䷸䷹䷺䷻䷼䷽䷾䷿";
+    const chars = matrix.split('');
+    
+    const fontSize = 16;
+    let columns = canvas.width / fontSize;
+    let drops = [];
+    
+    for(let i = 0; i < columns; i++) {
+        drops[i] = Math.random() * -100;
+    }
+    
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = '#0f0';
+        ctx.font = fontSize + 'px monospace';
+        
+        for(let i = 0; i < drops.length; i++) {
+            const text = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            
+            if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+            }
+            drops[i]++;
+        }
+    }
+    
+    setInterval(drawMatrix, 50);
+    
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = canvas.width / fontSize;
+        drops = [];
+        for(let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+    });
+    
+    // Efek console fake
+    console.log("%cHACKED BY TOR MONITOR", "color: #ff0000; font-size: 20px; font-weight: bold;");
+    console.log("%cFUCK FUCK BASTARD MORONS!", "color: #00ff00; font-size: 16px;");
+</script>
+
+</body>
+</html>
